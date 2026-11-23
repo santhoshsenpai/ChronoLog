@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChronoLog — Focus Management & Study Analytics</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- VIEW 1: LOGIN & REGISTRATION -->
+  <section id="auth-view" class="auth-container">
+    <div class="auth-card">
+      <div class="brand-header">
+        <div class="logo-dot"></div>
+        <h1>ChronoLog</h1>
+      </div>
+      <p class="subtitle">Offline-First Focus Management & Study Analytics</p>
+
+      <div class="auth-tabs">
+        <button id="tab-login" class="tab-btn active" onclick="switchAuthTab('login')">Login</button>
+        <button id="tab-register" class="tab-btn" onclick="switchAuthTab('register')">Register</button>
+      </div>
+
+      <form id="auth-form" onsubmit="handleAuthSubmit(event)">
+        <div class="form-group">
+          <label for="auth-username">Username</label>
+          <input type="text" id="auth-username" placeholder="Enter username" required />
+        </div>
+
+        <div class="form-group hidden" id="email-group">
+          <label for="auth-email">Email Address (For Daily Reminders)</label>
+          <input type="email" id="auth-email" placeholder="you@example.com" />
+        </div>
+
+        <div class="form-group">
+          <label for="auth-password">Password</label>
+          <input type="password" id="auth-password" placeholder="Enter password" required />
+        </div>
+
+        <p id="auth-error" class="error-msg hidden"></p>
+        <button type="submit" id="auth-submit-btn" class="btn-primary full-width">Sign In</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- MAIN APP SHELL (VISIBLE AFTER LOGIN) -->
+  <div id="app-shell" class="hidden">
+    <header class="topbar">
+      <div class="brand-header">
+        <div class="logo-dot"></div>
+        <span class="brand-title">ChronoLog</span>
+      </div>
+
+      <nav class="nav-links">
+        <button id="nav-dashboard" class="nav-btn active" onclick="showView('dashboard')">Dashboard</button>
+        <button id="nav-analytics" class="nav-btn" onclick="showView('analytics')">Analytics</button>
+      </nav>
+
+      <div class="user-controls">
+        <span id="streak-pill" class="badge-streak">🔥 0 Day Streak</span>
+        <span id="user-display" class="user-name">User</span>
+        <button class="btn-ghost" onclick="logout()">Logout</button>
+      </div>
+    </header>
+
+    <!-- VIEW 2: OVERVIEW DASHBOARD -->
+    <main id="dashboard-view" class="container">
+      <div class="bento-grid">
+        <!-- Left Hero Card: Today's Focus Progress Ring -->
+        <div class="card hero-ring-card">
+          <h2>Today's Focus Progress</h2>
+          <div class="ring-wrapper">
+            <svg class="progress-ring" width="220" height="220">
+              <circle class="ring-bg" cx="110" cy="110" r="94" />
+              <circle id="daily-ring-circle" class="ring-fill" cx="110" cy="110" r="94" />
+            </svg>
+            <div class="ring-center-text">
+              <span id="ring-today-time" class="ring-big">0m</span>
+              <span id="ring-goal-sub" class="ring-sub">of 180m daily goal</span>
+              <span id="ring-percent" class="ring-pct">0%</span>
+            </div>
+          </div>
+          <button class="btn-secondary" onclick="openGoalModal()">Edit Daily / Weekly / Monthly Goals</button>
+        </div>
+
+        <!-- Right Column: Focus Mode Launchers & Rollups -->
+        <div class="right-stack">
+          <div class="card">
+            <h3>Start a Focus Session</h3>
+            <p class="muted-text">Choose a timing mode to enter the distraction-free timer workspace.</p>
+            <div class="mode-grid">
+              <button class="mode-card" onclick="launchTimerMode('Pomodoro', 25)">
+                <span class="mode-tag">25 MIN</span>
+                <strong>Pomodoro</strong>
+                <small>Classic focus sprint</small>
+              </button>
+
+              <button class="mode-card" onclick="launchTimerMode('Custom Timer', 50)">
+                <span class="mode-tag">CUSTOM</span>
+                <strong>Countdown Timer</strong>
+                <small>Set custom duration</small>
+              </button>
+
+              <button class="mode-card" onclick="launchTimerMode('Stopwatch', 0)">
+                <span class="mode-tag">OPEN-ENDED</span>
+                <strong>Stopwatch</strong>
+                <small>Track continuous study</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Time Rollup Summary</h3>
+            <div class="rollup-grid">
+              <div class="rollup-box">
+                <span class="rollup-label">Today</span>
+                <strong id="stat-today" class="rollup-val">0m</strong>
+                <div class="mini-bar"><div id="bar-today" class="mini-fill"></div></div>
+              </div>
+              <div class="rollup-box">
+                <span class="rollup-label">This Week</span>
+                <strong id="stat-week" class="rollup-val">0m</strong>
+                <div class="mini-bar"><div id="bar-week" class="mini-fill"></div></div>
+              </div>
+              <div class="rollup-box">
+                <span class="rollup-label">This Month</span>
+                <strong id="stat-month" class="rollup-val">0m</strong>
+                <div class="mini-bar"><div id="bar-month" class="mini-fill"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- VIEW 3: ACTIVE TIMER MODULE -->
+    <main id="timer-view" class="container hidden">
+      <div class="card timer-workspace">
+        <div class="timer-top-bar">
+          <span id="active-mode-badge" class="mode-tag">POMODORO</span>
+          <label class="blocker-toggle">
+            <input type="checkbox" id="site-blocker-checkbox" checked />
+            <span>Enable Laptop Site Blocker</span>
+          </label>
+        </div>
+
+        <input type="text" id="session-task-input" class="task-input" placeholder="What are you focusing on? (e.g., Quantitative Aptitude, Python Lab)" />
+
+        <div id="custom-duration-row" class="custom-mins-row hidden">
+          <label for="custom-minutes-input">Minutes:</label>
+          <input type="number" id="custom-minutes-input" min="1" max="240" value="50" onchange="updateCustomDuration()" />
+        </div>
+
+        <div class="ring-wrapper large-ring">
+          <svg class="progress-ring" width="260" height="260">
+            <circle class="ring-bg" cx="130" cy="130" r="112" />
+            <circle id="timer-ring-circle" class="ring-fill" cx="130" cy="130" r="112" />
+          </svg>
+          <div class="ring-center-text">
+            <span id="timer-clock-display" class="clock-big">25:00</span>
+            <span id="timer-status-text" class="ring-sub">Ready to begin</span>
+          </div>
+        </div>
+
+        <div class="timer-controls">
+          <button id="btn-timer-start" class="btn-primary" onclick="startTimer()">Start Session</button>
+          <button id="btn-timer-pause" class="btn-secondary hidden" onclick="pauseTimer()">Pause</button>
+          <button id="btn-timer-finish" class="btn-success hidden" onclick="completeSession(true)">Finish & Log</button>
+          <button class="btn-ghost" onclick="cancelTimer()">Back to Dashboard</button>
+        </div>
+        <p id="blocker-status-note" class="muted-text small-note"></p>
+      </div>
+    </main>
+
+    <!-- VIEW 4: ANALYTICS & SESSION HISTORY -->
+    <main id="analytics-view" class="container hidden">
+      <div class="bento-grid">
+        <div class="card">
+          <h3>Last 7 Days Focus Activity</h3>
+          <div id="weekly-chart" class="bar-chart-container"></div>
+        </div>
+
+        <div class="card">
+          <h3>Focus Time by Mode</h3>
+          <div id="mode-breakdown-list" class="breakdown-list"></div>
+        </div>
+      </div>
+
+      <div class="card mt-20">
+        <h3>Recent Focus Sessions</h3>
+        <div class="table-wrapper">
+          <table class="session-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Task / Subject</th>
+                <th>Mode</th>
+                <th>Duration</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="session-history-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- GOAL SETTINGS MODAL -->
+  <div id="goal-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3>Edit Study Targets (Minutes)</h3>
+      <div class="form-group">
+        <label>Daily Target (mins)</label>
+        <input type="number" id="goal-daily-input" min="15" max="1440" />
+      </div>
+      <div class="form-group">
+        <label>Weekly Target (mins)</label>
+        <input type="number" id="goal-weekly-input" min="60" max="10080" />
+      </div>
+      <div class="form-group">
+        <label>Monthly Target (mins)</label>
+        <input type="number" id="goal-monthly-input" min="120" max="43200" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-ghost" onclick="closeGoalModal()">Cancel</button>
+        <button class="btn-primary" onclick="saveGoals()">Save Targets</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
