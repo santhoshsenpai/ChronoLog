@@ -1,0 +1,49 @@
+/* =========================================
+   8. ACTIVE TIMER WORKSPACE
+   ========================================= */
+.timer-workspace {
+  max-width: 620px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.timer-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.blocker-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.task-input {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.custom-mins-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.custom-mins-row input { width: 90px; text-align: center; }
+
+.timer-controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.small-note { font-size: 0.8rem; margin-top: 14px; margin-bottom: 0; }

@@ -1,0 +1,121 @@
+/* =========================================
+   6. PROGRESS RINGS
+   ========================================= */
+.hero-ring-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.ring-wrapper {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin: 18px auto;
+}
+
+.large-ring {
+  width: 260px;
+  height: 260px;
+}
+
+.progress-ring { transform: rotate(-90deg); }
+
+.ring-bg {
+  fill: none;
+  stroke: var(--bg-main);
+  stroke-width: 14;
+}
+
+.ring-fill {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 14;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.5s ease;
+}
+
+.ring-center-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring-big { font-size: 2rem; font-weight: 800; }
+.clock-big { font-size: 2.75rem; font-weight: 800; letter-spacing: 1px; }
+.ring-sub { font-size: 0.82rem; color: var(--text-muted); margin-top: 4px; }
+.ring-pct { font-size: 0.95rem; color: var(--accent); font-weight: 700; margin-top: 4px; }
+
+/* =========================================
+   7. MODE CARDS & ROLLUPS
+   ========================================= */
+.mode-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.mode-card {
+  background: var(--bg-main);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 12px;
+  text-align: left;
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mode-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.mode-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: rgba(87, 168, 255, 0.14);
+  padding: 3px 8px;
+  border-radius: 6px;
+  width: fit-content;
+}
+
+.mode-card small { color: var(--text-muted); font-size: 0.8rem; }
+
+.rollup-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.rollup-box {
+  background: var(--bg-main);
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.rollup-label { display: block; font-size: 0.8rem; color: var(--text-muted); }
+.rollup-val { display: block; font-size: 1.35rem; margin: 6px 0 10px; }
+
+.mini-bar {
+  height: 6px;
+  background: var(--bg-card);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.mini-fill {
+  height: 100%;
+  background: var(--accent);
+  width: 0%;
+  transition: width 0.4s ease;
+}

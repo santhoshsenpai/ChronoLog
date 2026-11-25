@@ -1,0 +1,58 @@
+/* =========================================
+   9. ANALYTICS & SESSION LOGS
+   ========================================= */
+.bar-chart-container {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 190px;
+  padding-top: 24px;
+  gap: 10px;
+}
+
+.chart-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.chart-bar {
+  width: 100%;
+  max-width: 36px;
+  background: var(--accent);
+  border-radius: 6px 6px 0 0;
+  min-height: 4px;
+  transition: height 0.4s ease;
+}
+
+.chart-val { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 6px; }
+.chart-day { font-size: 0.8rem; margin-top: 8px; color: var(--text-muted); }
+
+.breakdown-list { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+
+.breakdown-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: var(--bg-main);
+  border-radius: 10px;
+}
+
+.table-wrapper { overflow-x: auto; margin-top: 12px; }
+
+.session-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.session-table th, .session-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.session-table th { color: var(--text-muted); font-weight: 600; }
