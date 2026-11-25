@@ -8,40 +8,65 @@
 </head>
 <body>
 
-  <!-- VIEW 1: LOGIN & REGISTRATION -->
+<!-- VIEW 1: LOGIN & REGISTRATION -->
   <section id="auth-view" class="auth-container">
-    <div class="auth-card">
-      <div class="brand-header">
-        <div class="logo-dot"></div>
-        <h1>ChronoLog</h1>
-      </div>
-      <p class="subtitle">Offline-First Focus Management & Study Analytics</p>
 
-      <div class="auth-tabs">
-        <button id="tab-login" class="tab-btn active" onclick="switchAuthTab('login')">Login</button>
-        <button id="tab-register" class="tab-btn" onclick="switchAuthTab('register')">Register</button>
-      </div>
+    <div class="brand-block">
+      <h1>ChronoLog</h1>
+      <p class="tagline">Focus Tracking &amp; Goal Analytics</p>
+    </div>
+
+    <div class="auth-card">
+      <h2 id="auth-heading">Welcome Back</h2>
 
       <form id="auth-form" onsubmit="handleAuthSubmit(event)">
-        <div class="form-group">
-          <label for="auth-username">Username</label>
-          <input type="text" id="auth-username" placeholder="Enter username" required />
-        </div>
 
         <div class="form-group hidden" id="email-group">
-          <label for="auth-email">Email Address (For Daily Reminders)</label>
-          <input type="email" id="auth-email" placeholder="you@example.com" />
+          <label for="auth-email">Email Address</label>
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2"/>
+              <path d="M3 7l9 6 9-6"/>
+            </svg>
+            <input type="email" id="auth-email" placeholder="Email" autocomplete="email" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="auth-username">Username</label>
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>
+            </svg>
+            <input type="text" id="auth-username" placeholder="Username" autocomplete="username" required />
+          </div>
         </div>
 
         <div class="form-group">
           <label for="auth-password">Password</label>
-          <input type="password" id="auth-password" placeholder="Enter password" required />
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="5" y="11" width="14" height="10" rx="2"/>
+              <path d="M8 11V8a4 4 0 0 1 8 0v3"/>
+            </svg>
+            <input type="password" id="auth-password" placeholder="Password" autocomplete="current-password" required />
+          </div>
         </div>
 
         <p id="auth-error" class="error-msg hidden"></p>
-        <button type="submit" id="auth-submit-btn" class="btn-primary full-width">Sign In</button>
+        <button type="submit" id="auth-submit-btn" class="btn-primary full-width">Sign in</button>
       </form>
+
+      <!-- Tab triggers (IDs preserved) styled as inline links -->
+      <p id="switch-to-register" class="switch-text">
+        New User? <button type="button" id="tab-register" class="link-btn" onclick="switchAuthTab('register')">Register here</button>
+      </p>
+      <p id="switch-to-login" class="switch-text hidden">
+        Already have an account? <button type="button" id="tab-login" class="link-btn active" onclick="switchAuthTab('login')">Sign in</button>
+      </p>
     </div>
+
   </section>
 
   <!-- MAIN APP SHELL (VISIBLE AFTER LOGIN) -->

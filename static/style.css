@@ -1,3 +1,6 @@
+/* =========================================
+   1. ROOT VARIABLES & BASE RESET
+   ========================================= */
 :root {
   --bg-main: #0f172a;
   --bg-card: #1e293b;
@@ -10,6 +13,19 @@
   --text-primary: #f8fafc;
   --text-muted: #94a3b8;
   --border: rgba(148, 163, 184, 0.16);
+
+  /* Auth Module Palette */
+  --green-deep: #0a4a3c;
+  --green-mid: #0a8f6a;
+  --emerald: #06d6a0;
+  --heading: #0f7a5a;
+  --text-dark: #1f2937;
+  --auth-muted: #6b7280;
+  --auth-border: #9ca3af;
+  --auth-danger: #dc2626;
+  --ring: 0 0 0 3px rgba(6, 214, 160, 0.25);
+  --sans: "Space Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
 }
 
 * {
@@ -28,70 +44,205 @@ body {
 .hidden { display: none !important; }
 .mt-20 { margin-top: 20px; }
 
-/* AUTH SCREEN */
+/* =========================================
+   2. LOGIN & REGISTRATION MODULE (FIGMA-MATCHED)
+   ========================================= */
 .auth-container {
   min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-
-.auth-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 32px;
-  width: 100%;
-  max-width: 420px;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
-}
-
-.brand-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.logo-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 12px var(--accent);
-}
-
-.subtitle {
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  margin-top: 6px;
-  margin-bottom: 22px;
-}
-
-.auth-tabs {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  background: var(--bg-main);
-  padding: 4px;
-  border-radius: 10px;
+  grid-template-columns: minmax(320px, 520px) minmax(360px, 420px);
+  justify-content: center;
+  align-items: center;
+  padding: 40px 32px;
+  gap: clamp(48px, 8vw, 130px);
+  font-family: var(--sans);
+  color: var(--text-dark);
+  background: linear-gradient(135deg, #06372c 0%, #095c48 45%, #079e76 82%, #06c995 100%);
+}
+
+/* Left Brand Block */
+.brand-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.brand-block h1 {
+  font-family: var(--sans);
+  font-size: clamp(3rem, 5vw, 4.4rem);
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: #ffffff;
+  line-height: 1.05;
+}
+
+.tagline {
+  margin-top: 10px;
+  font-family: var(--serif);
+  font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.2px;
+}
+
+/* Right Auth Card (Taller Portrait Proportions matching Component 3) */
+.auth-card {
+  justify-self: center;
+  width: 100%;
+  max-width: 390px;
+  min-height: 455px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 50px 36px 40px;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.32);
+}
+
+.auth-card h2 {
+  text-align: center;
+  font-family: var(--sans);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--heading);
+  margin-bottom: 34px;
+}
+
+.auth-card .form-group {
   margin-bottom: 20px;
 }
 
-.tab-btn {
-  background: transparent;
+.auth-card .form-group label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.input-wrap {
+  position: relative;
+}
+
+.input-wrap svg {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 19px;
+  height: 19px;
+  stroke: var(--text-dark);
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.auth-card input[type="text"],
+.auth-card input[type="email"],
+.auth-card input[type="password"] {
+  width: 100%;
+  height: 50px;
+  padding: 13px 16px 13px 46px;
+  border-radius: 11px;
+  border: 1.2px solid #8e96a0;
+  background: #ffffff;
+  color: var(--text-dark);
+  font-family: var(--sans);
+  font-size: 0.96rem;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.auth-card input::placeholder {
+  color: #7c8590;
+}
+
+.auth-card input:focus {
+  outline: none;
+  border-color: var(--emerald);
+  box-shadow: var(--ring);
+}
+
+.auth-card .error-msg {
+  color: var(--auth-danger);
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.auth-card .btn-primary {
+  margin-top: 18px;
+  height: 52px;
+  background: linear-gradient(105deg, #073b30 0%, #0a5443 52%, #06d6a0 100%);
+  color: #ffffff;
   border: none;
-  color: var(--text-muted);
-  padding: 10px;
-  border-radius: 8px;
+  padding: 14px 20px;
+  border-radius: 11px;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 1.02rem;
   cursor: pointer;
+  transition: filter 0.18s ease, box-shadow 0.18s ease;
+}
+
+.auth-card .btn-primary:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 10px 22px rgba(6, 150, 110, 0.35);
+}
+
+.auth-card .btn-primary:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+}
+
+.switch-text {
+  margin-top: 18px;
+  text-align: center;
+  font-family: var(--serif);
+  font-size: 0.85rem;
   font-weight: 600;
+  color: var(--text-dark);
 }
 
-.tab-btn.active {
-  background: var(--bg-card);
-  color: var(--accent);
+.link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--heading);
+  cursor: pointer;
+  text-decoration: none;
 }
 
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+.link-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+  border-radius: 3px;
+}
+
+@media (max-width: 840px) {
+  .auth-container {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 32px;
+    padding: 36px 20px;
+  }
+  .auth-card {
+    min-height: auto;
+    padding: 40px 28px 32px;
+  }
+}
+/* =========================================
+   3. SHARED FORMS & BUTTONS (APP VIEWS)
+   ========================================= */
 .form-group {
   margin-bottom: 16px;
 }
@@ -127,7 +278,6 @@ input:focus {
   margin-bottom: 12px;
 }
 
-/* BUTTONS */
 button {
   cursor: pointer;
   transition: all 0.18s ease;
@@ -176,7 +326,9 @@ button {
 
 .btn-ghost:hover { color: var(--text-primary); border-color: var(--text-muted); }
 
-/* TOPBAR */
+/* =========================================
+   4. TOPBAR & NAVIGATION
+   ========================================= */
 .topbar {
   display: flex;
   align-items: center;
@@ -221,7 +373,9 @@ button {
 
 .user-name { font-weight: 600; font-size: 0.9rem; }
 
-/* LAYOUT & CARDS */
+/* =========================================
+   5. LAYOUT & CARDS
+   ========================================= */
 .container {
   max-width: 1140px;
   margin: 28px auto;
@@ -250,7 +404,9 @@ button {
 .card h2, .card h3 { margin-bottom: 8px; }
 .muted-text { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px; }
 
-/* PROGRESS RINGS */
+/* =========================================
+   6. PROGRESS RINGS
+   ========================================= */
 .hero-ring-card {
   display: flex;
   flex-direction: column;
@@ -301,7 +457,9 @@ button {
 .ring-sub { font-size: 0.82rem; color: var(--text-muted); margin-top: 4px; }
 .ring-pct { font-size: 0.95rem; color: var(--accent); font-weight: 700; margin-top: 4px; }
 
-/* MODE CARDS */
+/* =========================================
+   7. MODE CARDS & ROLLUPS
+   ========================================= */
 .mode-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -337,7 +495,6 @@ button {
 
 .mode-card small { color: var(--text-muted); font-size: 0.8rem; }
 
-/* ROLLUPS */
 .rollup-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -369,7 +526,9 @@ button {
   transition: width 0.4s ease;
 }
 
-/* ACTIVE TIMER WORKSPACE */
+/* =========================================
+   8. ACTIVE TIMER WORKSPACE
+   ========================================= */
 .timer-workspace {
   max-width: 620px;
   margin: 0 auto;
@@ -417,7 +576,9 @@ button {
 
 .small-note { font-size: 0.8rem; margin-top: 14px; margin-bottom: 0; }
 
-/* ANALYTICS */
+/* =========================================
+   9. ANALYTICS & SESSION LOGS
+   ========================================= */
 .bar-chart-container {
   display: flex;
   align-items: flex-end;
@@ -474,7 +635,9 @@ button {
 
 .session-table th { color: var(--text-muted); font-weight: 600; }
 
-/* MODAL */
+/* =========================================
+   10. MODAL & RESPONSIVE BREAKPOINTS
+   ========================================= */
 .modal-backdrop {
   position: fixed;
   inset: 0;

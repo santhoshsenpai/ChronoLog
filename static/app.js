@@ -27,15 +27,26 @@ window.addEventListener("DOMContentLoaded", () => {
 });
 
 // --- AUTHENTICATION ---
+/* =========================================
+   1. AUTHENTICATION UI & SUBMISSION
+   ========================================= */
+
 function switchAuthTab(mode) {
   authMode = mode;
-  document.getElementById("tab-login").classList.toggle("active", mode === "login");
-  document.getElementById("tab-register").classList.toggle("active", mode === "register");
-  document.getElementById("email-group").classList.toggle("hidden", mode === "login");
-  document.getElementById("auth-email").required = mode === "register";
-  document.getElementById("auth-submit-btn").textContent = mode === "login" ? "Sign In" : "Create Account";
-  document.getElementById("auth-error").classList.add("hidden");
+  const isRegister = mode === 'register';
+
+  document.getElementById('email-group').classList.toggle('hidden', !isRegister);
+  document.getElementById('auth-email').required = isRegister;
+  document.getElementById('switch-to-register').classList.toggle('hidden', isRegister);
+  document.getElementById('switch-to-login').classList.toggle('hidden', !isRegister);
+
+  document.getElementById('auth-heading').textContent = isRegister ? 'Get Started' : 'Welcome Back';
+  document.getElementById('auth-submit-btn').textContent = isRegister ? 'Sign Up' : 'Sign in';
+  document.getElementById('auth-password').autocomplete = isRegister ? 'new-password' : 'current-password';
+  document.getElementById('auth-error').classList.add('hidden');
 }
+
+// Keep your existing handleAuthSubmit(event) logic below (it uses authMode, #auth-username, #auth-email, #auth-password, and #auth-error)
 
 async function handleAuthSubmit(e) {
   e.preventDefault();
