@@ -1,121 +1,334 @@
 /* =========================================
-   6. PROGRESS RINGS
+   V2 DASHBOARD (EXACT FIGMA GLASS BENTO)
    ========================================= */
-.hero-ring-card {
+.v2-dash-wrapper {
+  width: 100%;
+  max-width: 740px;
+  margin: 0 auto;
+}
+
+.figma-dash-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 24px;
+  align-items: stretch;
+  width: 100%;
+}
+
+.figma-glass-card {
+  background: rgba(8, 32, 24, 0.35);
+  border: 1.5px solid rgba(167, 243, 208, 0.32);
+  border-radius: 26px;
+  backdrop-filter: blur(8px);
+}
+
+/* Left Card */
+.figma-left-card {
+  position: relative;
+  padding: 36px 28px 32px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  text-align: center;
+  min-height: 365px;
 }
 
-.ring-wrapper {
-  position: relative;
-  width: 220px;
-  height: 220px;
-  margin: 18px auto;
-}
-
-.large-ring {
-  width: 260px;
-  height: 260px;
-}
-
-.progress-ring { transform: rotate(-90deg); }
-
-.ring-bg {
-  fill: none;
-  stroke: var(--bg-main);
-  stroke-width: 14;
-}
-
-.ring-fill {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 14;
-  stroke-linecap: round;
-  transition: stroke-dashoffset 0.5s ease;
-}
-
-.ring-center-text {
+.figma-edit-corner-btn {
   position: absolute;
-  inset: 0;
+  top: 22px;
+  right: 22px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.75);
+  padding: 6px;
+  border-radius: 8px;
+}
+
+.figma-edit-corner-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.figma-dash-ring {
+  width: 215px;
+  height: 215px;
+  margin-top: 8px;
+}
+
+.figma-dash-ring .v2-ring-track {
+  stroke: rgba(167, 243, 208, 0.25);
+}
+
+.figma-focus-btn {
+  width: 100%;
+  max-width: 250px;
+  padding: 13px 24px;
+  font-size: 1rem;
+  margin-top: 18px;
+}
+
+/* Right Column Stack */
+.figma-right-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Top-Right Schedule Card */
+.figma-schedule-box {
+  flex: 1.35;
+  padding: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 210px;
+}
+
+.figma-create-trigger {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-}
-
-.ring-big { font-size: 2rem; font-weight: 800; }
-.clock-big { font-size: 2.75rem; font-weight: 800; letter-spacing: 1px; }
-.ring-sub { font-size: 0.82rem; color: var(--text-muted); margin-top: 4px; }
-.ring-pct { font-size: 0.95rem; color: var(--accent); font-weight: 700; margin-top: 4px; }
-
-/* =========================================
-   7. MODE CARDS & ROLLUPS
-   ========================================= */
-.mode-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
   gap: 12px;
+  cursor: pointer;
+  text-align: center;
+  width: 100%;
+  height: 100%;
 }
 
-.mode-card {
-  background: var(--bg-main);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 16px 12px;
-  text-align: left;
-  color: var(--text-primary);
+.figma-plus-icon {
+  font-size: 3rem;
+  font-weight: 400;
+  line-height: 1;
+  color: #ffffff;
+  transition: transform 0.18s ease;
+}
+
+.figma-create-trigger:hover .figma-plus-icon {
+  transform: scale(1.12);
+}
+
+.figma-create-trigger p {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Bottom-Right Streak Space */
+.figma-streak-box {
+  flex: 0.85;
+  padding: 22px 24px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
 }
 
-.mode-card:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
+.figma-streak-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.02em;
 }
 
-.mode-tag {
+.figma-streak-squares {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.streak-square {
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  border: 1.5px solid #22c55e;
+  background: transparent;
+  color: #ffffff;
   font-size: 0.72rem;
   font-weight: 700;
-  color: var(--accent);
-  background: rgba(87, 168, 255, 0.14);
-  padding: 3px 8px;
-  border-radius: 6px;
-  width: fit-content;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.mode-card small { color: var(--text-muted); font-size: 0.8rem; }
-
-.rollup-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-top: 12px;
+.streak-square.active {
+  background: #22c55e;
+  border-color: #22c55e;
+  color: #ffffff;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.35);
 }
 
-.rollup-box {
-  background: var(--bg-main);
-  padding: 14px;
+/* Upcoming Schedule Items */
+.dash-upcoming-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.dash-upcoming-header h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.dash-edit-goal-btn {
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.dash-upcoming-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dash-upcoming-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(10, 20, 16, 0.55);
+  border: 1px solid rgba(167, 243, 208, 0.15);
+  padding: 11px 14px;
   border-radius: 12px;
-  border: 1px solid var(--border);
 }
 
-.rollup-label { display: block; font-size: 0.8rem; color: var(--text-muted); }
-.rollup-val { display: block; font-size: 1.35rem; margin: 6px 0 10px; }
-
-.mini-bar {
-  height: 6px;
-  background: var(--bg-card);
-  border-radius: 4px;
-  overflow: hidden;
+.dash-upcoming-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #ffffff;
 }
 
-.mini-fill {
-  height: 100%;
-  background: var(--accent);
-  width: 0%;
-  transition: width 0.4s ease;
+.dash-upcoming-time {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/* Edit Daily Focus Goal Sub-View */
+.goal-editor-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 380px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.goal-editor-box h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.goal-stepper-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  background: var(--card-elevated);
+  padding: 18px 28px;
+  border-radius: 18px;
+  margin-bottom: 28px;
+  width: 100%;
+}
+
+.goal-step-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #2b302e;
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.goal-step-btn:hover {
+  background: var(--emerald-bright);
+  color: #062419;
+}
+
+.goal-step-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #ffffff;
+  min-width: 115px;
+}
+
+@media (max-width: 720px) {
+  .figma-dash-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   SESSION SAVE CELEBRATION & RING SWEEP
+   ========================================= */
+.v2-ring-fill {
+  transition: stroke-dashoffset 1.1s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s ease;
+}
+
+.v2-ring-box.celebrate-pulse {
+  animation: ringDopaminePop 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes ringDopaminePop {
+  0% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 0 rgba(16, 185, 129, 0));
+  }
+  35% {
+    transform: scale(1.045);
+    filter: drop-shadow(0 0 22px rgba(16, 185, 129, 0.55));
+  }
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 0 rgba(16, 185, 129, 0));
+  }
+}
+
+.ring-gain-toast {
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  color: #34d399;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  animation: gainBadgeFloat 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes gainBadgeFloat {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(8px) scale(0.92);
+  }
+  18% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-6px) scale(0.96);
+  }
 }

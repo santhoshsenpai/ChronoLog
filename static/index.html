@@ -5,25 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ChronoLog — Focus Management & Study Analytics</title>
   <link rel="stylesheet" href="css/base.css" />
-<link rel="stylesheet" href="css/auth.css" />
-<link rel="stylesheet" href="css/dashboard.css" />
-<link rel="stylesheet" href="css/timer.css" />
-<link rel="stylesheet" href="css/analytics.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/timer.css" />
+  <link rel="stylesheet" href="css/analytics.css" />
 </head>
 <body>
 
-<!-- VIEW 1: LOGIN & REGISTRATION -->
+  <!-- VIEW 1: LOGIN & REGISTRATION (PRESERVED FROM V1) -->
   <section id="auth-view" class="auth-container">
-
     <div class="brand-block">
       <h1>ChronoLog</h1>
-      <p class="tagline">Smart Study & Consistency Tracker</p>
+      <p class="tagline">Focus & Consistency Workspace</p>
     </div>
 
     <div class="auth-card">
       <h2 id="auth-heading">Welcome Back</h2>
 
       <form id="auth-form" onsubmit="handleAuthSubmit(event)">
+        <div class="form-group hidden" id="name-group">
+          <label for="auth-fullname">Full Name</label>
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>
+            </svg>
+            <input type="text" id="auth-fullname" placeholder="Full Name" autocomplete="name" />
+          </div>
+        </div>
 
         <div class="form-group hidden" id="email-group">
           <label for="auth-email">Email Address</label>
@@ -43,7 +52,7 @@
               <circle cx="12" cy="8" r="4"/>
               <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>
             </svg>
-            <input type="text" id="auth-username" placeholder="Username" autocomplete="username" required />
+            <input type="text" id="auth-username" placeholder="Username" autocomplete="off" required />
           </div>
         </div>
 
@@ -54,7 +63,7 @@
               <rect x="5" y="11" width="14" height="10" rx="2"/>
               <path d="M8 11V8a4 4 0 0 1 8 0v3"/>
             </svg>
-            <input type="password" id="auth-password" placeholder="Password" autocomplete="current-password" required />
+            <input type="password" id="auth-password" placeholder="Password" autocomplete="new-password" required />
           </div>
         </div>
 
@@ -62,7 +71,6 @@
         <button type="submit" id="auth-submit-btn" class="btn-primary full-width">Sign in</button>
       </form>
 
-      <!-- Tab triggers (IDs preserved) styled as inline links -->
       <p id="switch-to-register" class="switch-text">
         New User? <button type="button" id="tab-register" class="link-btn" onclick="switchAuthTab('register')">Register here</button>
       </p>
@@ -70,192 +78,477 @@
         Already have an account? <button type="button" id="tab-login" class="link-btn active" onclick="switchAuthTab('login')">Sign in</button>
       </p>
     </div>
-
   </section>
 
-  <!-- MAIN APP SHELL (VISIBLE AFTER LOGIN) -->
+  <!-- V2 MAIN APPLICATION SHELL -->
   <div id="app-shell" class="hidden">
-    <header class="topbar">
-      <div class="brand-header">
-        <div class="logo-dot"></div>
-        <span class="brand-title">ChronoLog</span>
-      </div>
+    <header class="v2-topbar">
+      <div class="v2-brand" onclick="showView('dashboard')">ChronoLog</div>
 
-      <nav class="nav-links">
-        <button id="nav-dashboard" class="nav-btn active" onclick="showView('dashboard')">Dashboard</button>
-        <button id="nav-analytics" class="nav-btn" onclick="showView('analytics')">Analytics</button>
+      <nav class="v2-nav-pills">
+        <button id="nav-dashboard" class="v2-nav-btn active" onclick="showView('dashboard')">Dashboard</button>
+        <button id="nav-focus" class="v2-nav-btn" onclick="showView('focus')">Focus</button>
+        <button id="nav-schedule" class="v2-nav-btn" onclick="showView('schedule')">Schedule</button>
+        <button id="nav-insights" class="v2-nav-btn" onclick="showView('insights')">Insights</button>
       </nav>
 
-      <div class="user-controls">
-        <span id="streak-pill" class="badge-streak">🔥 0 Day Streak</span>
-        <span id="user-display" class="user-name">User</span>
-        <button class="btn-ghost" onclick="logout()">Logout</button>
-      </div>
+      <button id="nav-profile" class="v2-profile-btn" onclick="showView('profile')" title="User Profile">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>
+        </svg>
+      </button>
     </header>
 
-    <!-- VIEW 2: OVERVIEW DASHBOARD -->
-    <main id="dashboard-view" class="container">
-      <div class="bento-grid">
-        <!-- Left Hero Card: Today's Focus Progress Ring -->
-        <div class="card hero-ring-card">
-          <h2>Today's Focus Progress</h2>
-          <div class="ring-wrapper">
-            <svg class="progress-ring" width="220" height="220">
-              <circle class="ring-bg" cx="110" cy="110" r="94" />
-              <circle id="daily-ring-circle" class="ring-fill" cx="110" cy="110" r="94" />
+    <div class="v2-stage">
+      <!-- MODULE 1: DASHBOARD (EXACT FIGMA GLASS BENTO LAYOUT) -->
+      <main id="dashboard-view" class="v2-dash-wrapper">
+        <div id="dash-home-content" class="figma-dash-grid">
+          <!-- Left Card: Edit Icon + Progress Ring + Focus Now Button -->
+          <div class="figma-glass-card figma-left-card">
+            <button class="figma-edit-corner-btn" onclick="openEditGoalView()" title="Edit daily goal">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+              </svg>
+            </button>
+
+            <div id="dash-progress-ring" class="v2-ring-box figma-dash-ring" style="--percent: 0;">
+              <svg viewBox="0 0 140 140">
+                <circle class="v2-ring-track" cx="70" cy="70" r="56" />
+                <circle class="v2-ring-fill" cx="70" cy="70" r="56" pathLength="100" />
+              </svg>
+              <div class="v2-ring-center">
+                <span id="dash-ring-main" class="v2-ring-main">0m</span>
+                <span id="dash-ring-sub" class="v2-ring-sub">of 3h</span>
+              </div>
+            </div>
+
+            <button class="v2-pill-white figma-focus-btn" onclick="showView('focus')">Focus now</button>
+          </div>
+
+          <!-- Right Column: Top Schedule Card + Bottom Streak Card -->
+          <div class="figma-right-stack">
+            <!-- Top-Right Card: Create Schedule / Upcoming Schedule -->
+            <div class="figma-glass-card figma-schedule-box">
+              <div id="dash-schedule-empty" class="figma-create-trigger" onclick="showView('schedule')">
+                <span class="figma-plus-icon">+</span>
+                <p>Create your Schedule</p>
+              </div>
+
+              <div id="dash-schedule-upcoming" class="hidden" style="width: 100%;">
+                <div class="dash-upcoming-header">
+                  <h4>Upcoming Schedule</h4>
+                  <button class="dash-edit-goal-btn" onclick="showView('schedule')">View all</button>
+                </div>
+                <div id="dash-upcoming-list" class="dash-upcoming-list"></div>
+              </div>
+            </div>
+
+            <!-- Bottom-Right Card: Streak Space (🔥 X Day + M T W T F S S Squares) -->
+            <div class="figma-glass-card figma-streak-box">
+              <div class="figma-streak-title">
+                <span class="flame-emoji">🔥</span>
+                <span id="dash-streak-headline">0 Day</span>
+              </div>
+              <div id="dash-streak-days" class="figma-streak-squares"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-view: Edit Daily Focus Goal (Opens in Dark-Matte Card) -->
+        <div id="dash-goal-editor" class="v2-main-card hidden">
+          <div class="goal-editor-box">
+            <h3>Edit Daily Focus Goal</h3>
+            <div class="goal-stepper-row">
+              <button type="button" class="goal-step-btn" onclick="adjustDailyGoal(-15)">−</button>
+              <span id="goal-editor-display" class="goal-step-value">3h</span>
+              <button type="button" class="goal-step-btn" onclick="adjustDailyGoal(15)">+</button>
+            </div>
+            <button type="button" class="v2-pill-white" onclick="saveDailyGoal()">Save changes</button>
+            <button type="button" class="v2-link-coral" onclick="closeEditGoalView()">Cancel</button>
+          </div>
+        </div>
+      </main>
+<!-- MODULE 2: FOCUS SETUP & ACTIVE TIMER -->
+      <main id="focus-view" class="v2-main-card hidden">
+        <!-- STATE A: FOCUS SETUP -->
+        <div id="focus-setup-panel" class="focus-setup-wrap">
+          <!-- Segmented Mode Switcher -->
+          <div class="focus-mode-bar">
+            <button type="button" id="tab-mode-timer" class="focus-mode-tab active" onclick="selectFocusMode('Timer')">Timer</button>
+            <button type="button" id="tab-mode-stopwatch" class="focus-mode-tab" onclick="selectFocusMode('Stopwatch')">Stopwatch</button>
+            <button type="button" id="tab-mode-pomodoro" class="focus-mode-tab" onclick="selectFocusMode('Pomodoro')">Pomodoro</button>
+          </div>
+
+          <!-- TIMER & STOPWATCH CONFIG CARD -->
+          <div id="focus-standard-panel" class="focus-settings-card">
+            <div id="focus-duration-row" class="focus-setting-row clickable" onclick="openDurationSheet()">
+              <span class="focus-setting-label">Duration</span>
+              <span class="focus-setting-value">
+                <span id="focus-duration-val">1hr 30min</span>
+                <svg id="focus-duration-chevron" class="row-chevron" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+              </span>
+            </div>
+
+            <div class="focus-setting-row clickable" onclick="openBreaksSheet()">
+              <span class="focus-setting-label">Breaks</span>
+              <span class="focus-setting-value">
+                <span id="focus-breaks-val">1 break</span>
+                <svg class="row-chevron" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+              </span>
+            </div>
+
+            <div class="focus-setting-row clickable" onclick="openSelectTagSheet()">
+  <span class="focus-setting-label">Tags</span>
+  <span class="focus-setting-value">
+    <span id="focus-tag-badge-std" class="v2-tag-badge hidden">
+      <span id="focus-tag-dot-std" class="tag-inline-dot"></span>
+      <span id="focus-tag-label-std">Untagged</span>
+    </span>
+    <span id="focus-tag-placeholder-std">Select tag</span>
+    <svg class="row-chevron" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+  </span>
+</div>
+          </div>
+
+          <!-- POMODORO CYCLE PANEL -->
+          <div id="focus-pomodoro-panel" class="hidden" style="display: flex; flex-direction: column; gap: 14px;">
+            <div class="pomo-diagram-card">
+              <div class="pomo-step">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9"/>
+                  <polyline points="12 7 12 12 15 14"/>
+                </svg>
+                <span>25 min work</span>
+              </div>
+
+              <span class="pomo-arrow">&rarr;</span>
+
+              <div class="pomo-step">
+                <svg viewBox="0 0 24 24">
+                  <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+                  <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+                  <line x1="6" y1="2" x2="6" y2="4"/>
+                  <line x1="10" y1="2" x2="10" y2="4"/>
+                  <line x1="14" y1="2" x2="14" y2="4"/>
+                </svg>
+                <span>5 min break</span>
+              </div>
+
+              <span class="pomo-arrow">&rarr;</span>
+
+              <div class="pomo-step">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9"/>
+                  <polyline points="12 7 12 12 15 14"/>
+                </svg>
+                <span>25 min work</span>
+              </div>
+            </div>
+
+            <div class="focus-settings-card">
+              <div class="focus-setting-row clickable" onclick="openSelectTagSheet()">
+  <span class="focus-setting-label">Tags</span>
+  <span class="focus-setting-value">
+    <span id="focus-tag-badge-pomo" class="v2-tag-badge hidden">
+      <span id="focus-tag-dot-pomo" class="tag-inline-dot"></span>
+      <span id="focus-tag-label-pomo">Untagged</span>
+    </span>
+    <span id="focus-tag-placeholder-pomo">Select tag</span>
+    <svg class="row-chevron" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+  </span>
+</div>
+            </div>
+          </div>
+
+          <!-- Continue Pill Button -->
+          <button type="button" class="v2-pill-white focus-continue-btn" onclick="startConfiguredFocus()">Start Focus</button>
+        </div>
+
+        <!-- STATE B: ACTIVE TIMER / BREAK VIEW -->
+        <div id="focus-active-panel" class="focus-active-wrap hidden">
+          <div id="active-tag-badge" class="v2-tag-badge">
+  <span id="active-tag-dot" class="tag-inline-dot"></span>
+  <span id="active-tag-header">Untagged</span>
+</div>
+
+          <div id="active-ring-box" class="active-ring-stage" style="--progress: 100;">
+            <svg class="active-ring-svg" viewBox="0 0 300 300">
+              <circle class="active-ring-track" cx="150" cy="150" r="136" />
+              <circle id="active-ring-fill" class="active-ring-progress" cx="150" cy="150" r="136" pathLength="100" />
             </svg>
-            <div class="ring-center-text">
-              <span id="ring-today-time" class="ring-big">0m</span>
-              <span id="ring-goal-sub" class="ring-sub">of 180m daily goal</span>
-              <span id="ring-percent" class="ring-pct">0%</span>
-            </div>
-          </div>
-          <button class="btn-secondary" onclick="openGoalModal()">Edit Daily / Weekly / Monthly Goals</button>
-        </div>
 
-        <!-- Right Column: Focus Mode Launchers & Rollups -->
-        <div class="right-stack">
-          <div class="card">
-            <h3>Start a Focus Session</h3>
-            <p class="muted-text">Choose a timing mode to enter the distraction-free timer workspace.</p>
-            <div class="mode-grid">
-              <button class="mode-card" onclick="launchTimerMode('Pomodoro', 25)">
-                <span class="mode-tag">25 MIN</span>
-                <strong>Pomodoro</strong>
-                <small>Classic focus sprint</small>
-              </button>
-
-              <button class="mode-card" onclick="launchTimerMode('Custom Timer', 50)">
-                <span class="mode-tag">CUSTOM</span>
-                <strong>Countdown Timer</strong>
-                <small>Set custom duration</small>
-              </button>
-
-              <button class="mode-card" onclick="launchTimerMode('Stopwatch', 0)">
-                <span class="mode-tag">OPEN-ENDED</span>
-                <strong>Stopwatch</strong>
-                <small>Track continuous study</small>
-              </button>
+            <div class="active-ring-inner">
+              <span id="active-mode-subtitle" class="active-mode-label">Timer</span>
+              <div id="active-clock-display" class="active-clock-digits">1:30:00</div>
+              <button type="button" id="active-break-pill" class="active-break-btn" onclick="triggerActiveBreak()">Take a break</button>
             </div>
           </div>
 
-          <div class="card">
-            <h3>Time Rollup Summary</h3>
-            <div class="rollup-grid">
-              <div class="rollup-box">
-                <span class="rollup-label">Today</span>
-                <strong id="stat-today" class="rollup-val">0m</strong>
-                <div class="mini-bar"><div id="bar-today" class="mini-fill"></div></div>
+          <!-- Running Controls -->
+          <div id="active-running-controls" class="active-controls-row">
+            <button type="button" class="active-outline-pill" onclick="pauseActiveFocus()">Pause</button>
+          </div>
+
+          <!-- Paused Controls -->
+          <div id="active-paused-controls" class="active-controls-row hidden">
+            <button type="button" class="v2-pill-white active-action-pill" onclick="resumeActiveFocus()">Resume</button>
+            <button type="button" class="active-end-pill" onclick="finishActiveFocus(false)">End Session</button>
+          </div>
+        </div>
+
+        <!-- STATE C: END SESSION CONFIRMATION -->
+        <div id="focus-confirm-end-panel" class="focus-confirm-wrap hidden">
+          <h3 class="focus-confirm-question">Do you want to end this session?</h3>
+          <div class="focus-confirm-actions">
+            <button type="button" class="confirm-end-outline-btn" onclick="confirmEndSession()">End session</button>
+            <button type="button" class="v2-pill-white confirm-stay-btn" onclick="cancelEndSession()">Stay focused</button>
+          </div>
+        </div>
+       
+       <!-- STATE D: SESSION SUMMARY -->
+        <div id="focus-summary-panel" class="focus-summary-wrap hidden">
+          <h3 class="focus-summary-heading">Session Summary</h3>
+
+          <!-- Top Stacked Input Pills -->
+          <div class="summary-inputs-stack">
+            <label class="summary-notes-card" for="summary-session-name">
+              <svg class="summary-notes-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+              </svg>
+              <input
+                type="text"
+                id="summary-session-name"
+                class="summary-notes-input"
+                placeholder="Session name"
+                autocomplete="off"
+                maxlength="60"
+              />
+            </label>
+
+            <label class="summary-notes-card" for="summary-task-input">
+              <svg class="summary-notes-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="4" y1="6" x2="20" y2="6" />
+                <line x1="4" y1="10" x2="20" y2="10" />
+                <line x1="4" y1="14" x2="20" y2="14" />
+                <line x1="4" y1="18" x2="14" y2="18" />
+              </svg>
+              <input
+                type="text"
+                id="summary-task-input"
+                class="summary-notes-input"
+                placeholder="What did you focus on?"
+                autocomplete="off"
+                maxlength="120"
+              />
+            </label>
+          </div>
+
+          <!-- Bottom Summary Details Card -->
+          <div class="focus-settings-card">
+            <div class="focus-setting-row">
+              <span class="focus-setting-label">Time</span>
+              <span id="summary-time-range" class="focus-setting-value">10:05AM - 11:17AM</span>
+            </div>
+
+            <div class="focus-setting-row">
+              <span class="focus-setting-label">Duration</span>
+              <span id="summary-duration-val" class="focus-setting-value">1hr 12 min</span>
+            </div>
+
+            <div class="focus-setting-row">
+  <span class="focus-setting-label">Tag</span>
+  <span id="summary-tag-badge" class="v2-tag-badge">
+    <span id="summary-tag-dot" class="tag-inline-dot"></span>
+    <span id="summary-tag-val">Untagged</span>
+  </span>
+</div>
+          </div>
+
+          <div class="focus-summary-footer">
+            <button type="button" class="v2-pill-white summary-save-btn" onclick="saveCompletedSession()">Save session</button>
+            <button type="button" class="summary-discard-link" onclick="discardCompletedSession()">Discard</button>
+          </div>
+        </div>
+      </main>
+
+      <main id="schedule-view" class="v2-main-card hidden">
+        <p style="text-align:center; color: var(--text-secondary);">Schedule Module — Next Step</p>
+      </main>
+
+      <main id="insights-view" class="v2-main-card hidden">
+        <p style="text-align:center; color: var(--text-secondary);">Insights Module — Next Step</p>
+      </main>
+
+      <!-- MODULE 5: USER PROFILE (EXACT FIGMA LAYOUT) -->
+      <main id="profile-view" class="v2-main-card hidden">
+        <div class="profile-split">
+          <!-- Left: Large Initial Avatar + @handle + Joined Date -->
+          <div class="profile-left">
+            <div id="profile-avatar-initial" class="profile-avatar-circle">S</div>
+            <div id="profile-handle-text" class="profile-handle">@username</div>
+            <div id="profile-joined-text" class="profile-joined"></div>
+          </div>
+
+          <!-- Right: 3 Grouped Dark Cards -->
+          <div class="profile-right">
+            <!-- Group 1: Name, Username, Email -->
+            <div class="profile-group-box">
+              <div class="profile-row">
+                <span class="profile-row-label">Name</span>
+                <span id="profile-val-name" class="profile-row-value">Santhosh</span>
               </div>
-              <div class="rollup-box">
-                <span class="rollup-label">This Week</span>
-                <strong id="stat-week" class="rollup-val">0m</strong>
-                <div class="mini-bar"><div id="bar-week" class="mini-fill"></div></div>
+              <div class="profile-row">
+                <span class="profile-row-label">Username</span>
+                <span id="profile-val-username" class="profile-row-value">santhoshsenpai</span>
               </div>
-              <div class="rollup-box">
-                <span class="rollup-label">This Month</span>
-                <strong id="stat-month" class="rollup-val">0m</strong>
-                <div class="mini-bar"><div id="bar-month" class="mini-fill"></div></div>
+              <div class="profile-row">
+                <span class="profile-row-label">Email</span>
+                <span id="profile-val-email" class="profile-row-value">user@example.com</span>
               </div>
             </div>
+
+            <!-- Group 2: Daily Goal Shortcut + Reminders Toggle -->
+            <div class="profile-group-box">
+              <div class="profile-row profile-row-clickable" onclick="openProfileGoalEditor()">
+                <span class="profile-row-label">Daily goal</span>
+                <span id="profile-val-goal" class="profile-row-value">3 hours &gt;</span>
+              </div>
+              <div class="profile-row">
+                <span class="profile-row-label">Reminders</span>
+                <label class="v2-switch">
+                  <input type="checkbox" id="profile-reminders-toggle" onchange="toggleProfileReminders()" checked />
+                  <span class="v2-switch-slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Group 3: Logout Action Row -->
+            <button type="button" class="profile-logout-box" onclick="logout()">
+              <span>Logout</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                <polyline points="16 17 21 12 16 7"/>
+                <line x1="21" y1="12" x2="9" y2="12"/>
+              </svg>
+            </button>
           </div>
         </div>
-      </div>
-    </main>
-
-    <!-- VIEW 3: ACTIVE TIMER MODULE -->
-    <main id="timer-view" class="container hidden">
-      <div class="card timer-workspace">
-        <div class="timer-top-bar">
-          <span id="active-mode-badge" class="mode-tag">POMODORO</span>
-          <label class="blocker-toggle">
-            <input type="checkbox" id="site-blocker-checkbox" checked />
-            <span>Enable Laptop Site Blocker</span>
-          </label>
-        </div>
-
-        <input type="text" id="session-task-input" class="task-input" placeholder="What are you focusing on? (e.g., Quantitative Aptitude, Python Lab)" />
-
-        <div id="custom-duration-row" class="custom-mins-row hidden">
-          <label for="custom-minutes-input">Minutes:</label>
-          <input type="number" id="custom-minutes-input" min="1" max="240" value="50" onchange="updateCustomDuration()" />
-        </div>
-
-        <div class="ring-wrapper large-ring">
-          <svg class="progress-ring" width="260" height="260">
-            <circle class="ring-bg" cx="130" cy="130" r="112" />
-            <circle id="timer-ring-circle" class="ring-fill" cx="130" cy="130" r="112" />
-          </svg>
-          <div class="ring-center-text">
-            <span id="timer-clock-display" class="clock-big">25:00</span>
-            <span id="timer-status-text" class="ring-sub">Ready to begin</span>
-          </div>
-        </div>
-
-        <div class="timer-controls">
-          <button id="btn-timer-start" class="btn-primary" onclick="startTimer()">Start Session</button>
-          <button id="btn-timer-pause" class="btn-secondary hidden" onclick="pauseTimer()">Pause</button>
-          <button id="btn-timer-finish" class="btn-success hidden" onclick="completeSession(true)">Finish & Log</button>
-          <button class="btn-ghost" onclick="cancelTimer()">Back to Dashboard</button>
-        </div>
-        <p id="blocker-status-note" class="muted-text small-note"></p>
-      </div>
-    </main>
-
-    <!-- VIEW 4: ANALYTICS & SESSION HISTORY -->
-    <main id="analytics-view" class="container hidden">
-      <div class="bento-grid">
-        <div class="card">
-          <h3>Last 7 Days Focus Activity</h3>
-          <div id="weekly-chart" class="bar-chart-container"></div>
-        </div>
-
-        <div class="card">
-          <h3>Focus Time by Mode</h3>
-          <div id="mode-breakdown-list" class="breakdown-list"></div>
-        </div>
-      </div>
-
-      <div class="card mt-20">
-        <h3>Recent Focus Sessions</h3>
-        <div class="table-wrapper">
-          <table class="session-table">
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th>Task / Subject</th>
-                <th>Mode</th>
-                <th>Duration</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody id="session-history-body"></tbody>
-          </table>
-        </div>
-      </div>
-    </main>
+      </main>
+    </div>
   </div>
 
-  <!-- GOAL SETTINGS MODAL -->
-  <div id="goal-modal" class="modal-backdrop hidden">
-    <div class="modal-card">
-      <h3>Edit Study Targets (Minutes)</h3>
-      <div class="form-group">
-        <label>Daily Target (mins)</label>
-        <input type="number" id="goal-daily-input" min="15" max="1440" />
+  <!-- BOTTOM SHEET 1: SET FOCUS DURATION WHEEL -->
+  <div id="sheet-duration" class="v2-sheet-backdrop hidden" onclick="closeFocusSheets(event)">
+    <div class="v2-bottom-sheet" onclick="event.stopPropagation()">
+      <div class="v2-sheet-handle" onclick="closeFocusSheets()"></div>
+      <p class="v2-sheet-subtitle">Set duration for your focus session.</p>
+
+      <div class="wheel-picker-stage">
+        <div class="wheel-highlight-band"></div>
+        <div class="wheel-col">
+          <div id="wheel-dur-hours" class="wheel-scroller"></div>
+          <span class="wheel-unit-label">hours</span>
+        </div>
+        <div class="wheel-col">
+          <div id="wheel-dur-mins" class="wheel-scroller"></div>
+          <span class="wheel-unit-label">mins</span>
+        </div>
       </div>
-      <div class="form-group">
-        <label>Weekly Target (mins)</label>
-        <input type="number" id="goal-weekly-input" min="60" max="10080" />
+
+      <button type="button" class="v2-pill-white v2-sheet-confirm" onclick="confirmDurationSheet()">Confirm</button>
+    </div>
+  </div>
+
+  <!-- BOTTOM SHEET 2: BREAK CONFIGURATION -->
+  <div id="sheet-breaks" class="v2-sheet-backdrop hidden" onclick="closeFocusSheets(event)">
+    <div class="v2-bottom-sheet" onclick="event.stopPropagation()">
+      <div class="v2-sheet-handle" onclick="closeFocusSheets()"></div>
+      <h3 class="v2-sheet-title">Break</h3>
+
+      <div class="break-sheet-stack" style="margin-bottom: 20px;">
+        <div class="break-sheet-card">
+          <span class="focus-setting-label">No. of breaks</span>
+          <div class="break-stepper-controls">
+            <button type="button" class="break-step-circle" onclick="stepSheetBreaks(-1)">−</button>
+            <span id="sheet-break-count-val" class="break-count-num">1</span>
+            <button type="button" class="break-step-circle" onclick="stepSheetBreaks(1)">+</button>
+          </div>
+        </div>
+
+        <div id="sheet-break-dur-card" class="break-sheet-card clickable" onclick="openBreakDurSheet()">
+          <span class="focus-setting-label">Break duration</span>
+          <span class="focus-setting-value">
+            <span id="sheet-break-dur-val">5 min</span>
+            <svg class="row-chevron" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </span>
+        </div>
       </div>
-      <div class="form-group">
-        <label>Monthly Target (mins)</label>
-        <input type="number" id="goal-monthly-input" min="120" max="43200" />
+
+      <button type="button" class="v2-pill-white v2-sheet-confirm" onclick="confirmBreaksSheet()">Confirm</button>
+    </div>
+  </div>
+
+  <!-- BOTTOM SHEET 3: SET BREAK DURATION WHEEL (1-20 MINS) -->
+  <div id="sheet-break-duration" class="v2-sheet-backdrop hidden" onclick="closeFocusSheets(event)">
+    <div class="v2-bottom-sheet" onclick="event.stopPropagation()">
+      <div class="v2-sheet-handle" onclick="closeFocusSheets()"></div>
+      <p class="v2-sheet-subtitle">Set break duration (1-20 minutes).</p>
+
+      <div class="wheel-picker-stage single-wheel">
+        <div class="wheel-highlight-band"></div>
+        <div class="wheel-col">
+          <div id="wheel-break-mins" class="wheel-scroller"></div>
+          <span class="wheel-unit-label">mins</span>
+        </div>
       </div>
-      <div class="modal-actions">
-        <button class="btn-ghost" onclick="closeGoalModal()">Cancel</button>
-        <button class="btn-primary" onclick="saveGoals()">Save Targets</button>
+
+      <button type="button" class="v2-pill-white v2-sheet-confirm" onclick="confirmBreakDurSheet()">Confirm</button>
+    </div>
+  </div>
+
+  <!-- BOTTOM SHEET 4: SELECT TAG -->
+  <div id="sheet-select-tag" class="v2-sheet-backdrop hidden" onclick="closeFocusSheets(event)">
+    <div class="v2-bottom-sheet" onclick="event.stopPropagation()">
+      <div class="v2-sheet-handle" onclick="closeFocusSheets()"></div>
+      <div class="tag-modal-header">
+        <h3 class="v2-sheet-title" style="margin-bottom: 0;">Select Tag</h3>
+        <button type="button" class="tag-close-circle" onclick="closeFocusSheets()" aria-label="Close">&times;</button>
       </div>
+
+      <div id="tag-options-list" class="tag-options-stack"></div>
+
+      <button type="button" class="tag-add-trigger-btn" onclick="openAddTagSheet()">
+        <span>Add Tag</span>
+        <span style="font-size: 1.2rem; line-height: 1;">+</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- BOTTOM SHEET 5: ADD / EDIT TAG -->
+  <div id="sheet-add-tag" class="v2-sheet-backdrop hidden" onclick="closeFocusSheets(event)">
+    <div class="v2-bottom-sheet" onclick="event.stopPropagation()">
+      <div class="v2-sheet-handle" onclick="closeFocusSheets()"></div>
+      <div class="tag-modal-header">
+        <h3 id="add-tag-modal-title" class="v2-sheet-title" style="margin-bottom: 0;">Add Tag</h3>
+        <button type="button" class="tag-close-circle" onclick="backToSelectTag()" aria-label="Close">&times;</button>
+      </div>
+
+      <input type="text" id="tag-name-input" class="tag-name-field" placeholder="Enter name" maxlength="32" oninput="updateAddTagBtnState()" />
+
+      <div id="tag-color-swatches" class="tag-swatch-row">
+        <button type="button" class="tag-swatch selected" data-color="#8b5cf6" style="background: #8b5cf6;" onclick="pickTagColor('#8b5cf6', this)"></button>
+        <button type="button" class="tag-swatch" data-color="#84cc16" style="background: #84cc16;" onclick="pickTagColor('#84cc16', this)"></button>
+        <button type="button" class="tag-swatch" data-color="#f97316" style="background: #f97316;" onclick="pickTagColor('#f97316', this)"></button>
+        <button type="button" class="tag-swatch" data-color="#f43f5e" style="background: #f43f5e;" onclick="pickTagColor('#f43f5e', this)"></button>
+        <button type="button" class="tag-swatch" data-color="#facc15" style="background: #facc15;" onclick="pickTagColor('#facc15', this)"></button>
+        <button type="button" class="tag-swatch" data-color="#3b82f6" style="background: #3b82f6;" onclick="pickTagColor('#3b82f6', this)"></button>
+        <button type="button" class="tag-swatch" data-color="#14b8a6" style="background: #14b8a6;" onclick="pickTagColor('#14b8a6', this)"></button>
+      </div>
+
+      <button type="button" id="tag-save-btn" class="tag-submit-btn" onclick="saveTagEntry()">Add</button>
     </div>
   </div>
 

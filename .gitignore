@@ -1,2 +1,6 @@
 chronolog.db
+chronolog.db-journal
 notifier.py
+__pycache__/
+*.py[cod]
+.vscode/
